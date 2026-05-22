@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaysyTech | Professional IT Services</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    :root {
+      --black: #05070a;
+      --dark: #0b0f17;
+      --grey: #9ca3af;
+      --light-grey: #e5e7eb;
+      --white: #ffffff;
+      --blue: #b7dfff;
+      --blue-soft: rgba(183, 223, 255, 0.16);
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), #ffffff);
+      color: var(--black);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 0 30px rgba(183, 223, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      color: var(--light-grey);
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 24px 80px;
+      background:
+        radial-gradient(circle at top right, rgba(183, 223, 255, 0.18), transparent 35%),
+        radial-gradient(circle at left, rgba(255, 255, 255, 0.08), transparent 25%),
+        var(--black);
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(183, 223, 255, 0.2);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -2.8px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--light-grey);
+      max-width: 650px;
+      font-size: 18px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      font-weight: 700;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: var(--white);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(183, 223, 255, 0.15);
+    }
+
+    .dashboard-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      font-size: 30px;
+      display: block;
+      color: var(--blue);
+    }
+
+    section {
+      padding: 90px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 46px;
+    }
+
+    .section-title span {
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1.6px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.1;
+      margin: 12px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .section-title p {
+      color: var(--grey);
+      font-size: 17px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 30px;
+      border-radius: 24px;
+      background: #0b0f17;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(183, 223, 255, 0.45);
+      background: linear-gradient(180deg, rgba(183,223,255,0.1), rgba(255,255,255,0.03));
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--grey);
+      font-size: 15px;
+    }
+
+    .about {
+      background: #080b10;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-panel {
+      min-height: 430px;
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(183,223,255,0.22), transparent),
+        linear-gradient(180deg, #111827, #05070a);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+    }
+
+    .about-panel h3 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 18px;
+      color: var(--light-grey);
+    }
+
+    .about-list div {
+      padding: 18px;
+      border-left: 3px solid var(--blue);
+      background: rgba(255,255,255,0.04);
+      border-radius: 14px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-step {
+      padding: 26px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .process-step small {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .contact {
+      background: linear-gradient(180deg, #05070a, #0b0f17);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 30px;
+      padding: 32px;
+    }
+
+    .contact-info p {
+      color: var(--light-grey);
+      margin: 12px 0;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.25);
+      color: white;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--blue);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 30px 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      color: var(--grey);
+      background: #05070a;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        position: absolute;
+        top: 78px;
+        left: 24px;
+        right: 24px;
+        display: none;
+        flex-direction: column;
+        padding: 22px;
+        background: #0b0f17;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 18px;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero-container,
+      .about-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .services-grid,
+      .process-grid,
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -1.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <a href="#home" class="brand">
+        <div class="logo-box">
+          <img src="haysytech.png" alt="HaysyTech Logo">
+        </div>
+        <span>HaysyTech</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn">Menu</button>
+
+      <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-container">
+        <div class="reveal">
+          <div class="tag">● CEO-Led Technology Firm</div>
+          <h1>Modern IT solutions for secure, scalable business growth.</h1>
+          <p>
+            HaysyTech helps businesses design, deploy, secure, and maintain reliable digital systems. We combine technical expertise with strategic thinking to deliver solutions that are practical, professional, and future-ready.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Request Consultation</a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="dashboard-card reveal">
+          <h3>Executive IT Command Centre</h3>
+          <p style="color: var(--grey); margin-top: 8px;">Infrastructure, cybersecurity, cloud, web systems, and business technology support managed with precision.</p>
+          <div class="stat-grid">
+            <div class="stat"><strong>99%</strong><span>Service Reliability Focus</span></div>
+            <div class="stat"><strong>24/7</strong><span>Support Mindset</span></div>
+            <div class="stat"><strong>6+</strong><span>Core IT Services</span></div>
+            <div class="stat"><strong>2026</strong><span>Modern Web Standard</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>Our Services</span>
+          <h2>Complete IT services designed for serious organizations.</h2>
+          <p>From software and websites to networking, cloud, and cybersecurity, we provide reliable technology services that help companies work smarter and safer.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="icon">⌘</div>
+            <h3>Website & Web App Development</h3>
+            <p>Professional websites, dashboards, portals, business platforms, and responsive web applications built with modern standards.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="icon">▣</div>
+            <h3>Software Development</h3>
+            <p>Custom business software, management systems, automation tools, and internal applications tailored to operational needs.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="icon">◈</div>
+            <h3>Network Setup & Administration</h3>
+            <p>Office network design, router configuration, LAN/WLAN setup, server connectivity, monitoring, and maintenance.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="icon">☁</div>
+            <h3>Cloud & Backup Solutions</h3>
+            <p>Cloud migration, secure storage, backup planning, data recovery strategy, and cloud productivity tools deployment.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="icon">◆</div>
+            <h3>Cybersecurity Services</h3>
+            <p>Security audits, endpoint protection guidance, access control planning, awareness training, and risk reduction practices.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="icon">◎</div>
+            <h3>IT Support & Consulting</h3>
+            <p>Technical support, system troubleshooting, digital transformation consulting, procurement advice, and ongoing IT advisory.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-panel reveal">
+          <h3>Led by a CEO with a technology-first vision.</h3>
+          <p style="color: var(--light-grey);">We do not just build systems. We build confidence, structure, and digital capacity for modern businesses.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="section-title" style="margin-bottom: 24px;">
+            <span>About The Company</span>
+            <h2>Professional, strategic, and client-focused.</h2>
+            <p>HaysyTech is an IT firm committed to helping businesses adopt reliable technology. Our work focuses on clean design, secure systems, measurable value, and long-term support.</p>
+          </div>
+          <div class="about-list">
+            <div><strong>Mission:</strong> To deliver dependable IT solutions that simplify operations and support business growth.</div>
+            <div><strong>Vision:</strong> To become a trusted technology partner for organizations that value professionalism and innovation.</div>
+            <div><strong>Values:</strong> Security, reliability, transparency, innovation, and excellent client service.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>Our Process</span>
+          <h2>A clear delivery process from consultation to support.</h2>
+        </div>
+        <div class="process-grid">
+          <div class="process-step reveal"><small>01</small><h3>Consultation</h3><p>We understand your goals, business needs, and current technology challenges.</p></div>
+          <div class="process-step reveal"><small>02</small><h3>Planning</h3><p>We create a practical solution plan with scope, tools, timeline, and success targets.</p></div>
+          <div class="process-step reveal"><small>03</small><h3>Implementation</h3><p>We design, develop, configure, test, and deploy your IT solution professionally.</p></div>
+          <div class="process-step reveal"><small>04</small><h3>Support</h3><p>We provide maintenance, updates, troubleshooting, and improvement recommendations.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>Contact</span>
+          <h2>Start your next technology project.</h2>
+          <p>Replace the details below with your official company contact information.</p>
+        </div>
+
+        <div class="contact-box reveal">
+          <div class="contact-info">
+            <h3>HaysyTech</h3>
+            <p><strong>CEO:</strong> Muhammad Faisal Abdulrazaq</p>
+            <p><strong>Email:</strong> abdulrazak070809@gmail.com</p>
+            <p><strong>Phone:</strong> 08120323730</p>
+            <p><strong>Location:</strong> 900102 FCT Abuja</p>
+            <p><strong>Office Hours:</strong> Monday - Friday, 9:00 AM - 5:00 PM</p>
+          </div>
+
+          <form id="contactForm" action="https://formsubmit.co/abdulrazak070809@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New message from HaysyTech website">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <input type="text" name="subject" placeholder="Subject" required />
+            <textarea name="message" placeholder="Tell us about your project" required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <p id="formMessage" style="color: var(--blue);"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> HaysyTech. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    const year = document.getElementById('year');
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    year.textContent = new Date().getFullYear();
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('show'));
+    });
+
+    contactForm.addEventListener('submit', function() {
+      formMessage.textContent = 'Sending your message...';
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+      revealElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (elementTop < windowHeight - 80) {
+          element.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
